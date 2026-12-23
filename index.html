@@ -611,7 +611,8 @@ function finish(){
   $('note').textContent='';show('end');$('crowd').hidden=!guests;if(guests){$('crowd').append(guests.canvas);guests.group(GUESTS.map(g=>g.a));guests.show(true)}crackers();
 }
 async function savePng(cv,name,out){
-  const blob=await new Promise(k=>cv.toBlob(k,'image/png'));
+  // 不用 toBlob：它要等瀏覽器空檔，3D 持續重繪時會拖一秒以上
+  const blob=new Blob([Uint8Array.from(atob(cv.toDataURL('image/png').split(',')[1]),k=>k.charCodeAt(0))],{type:'image/png'});
   if(window.claude?.use){const d=await window.claude.use('downloads');if(!d){out.textContent='這裡不能直接下載，請改用螢幕截圖。';return}try{await d.save({filename:name,data:blob});out.textContent='圖片已存好。'}catch{out.textContent='圖片沒有存成，再按一次試試。'}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);out.textContent='圖片已開始下載。';
 }
