@@ -526,7 +526,7 @@ $('ink').onpointerup=lift;$('ink').onpointercancel=lift;
 let ghost=false,tip0='';
 async function write1(){
   const d=W.data,m=d?.med[W.count];if(!m||W.lock||p||ghost)return;ghost=true;const r=$('ink').getBoundingClientRect(),k=r.width/1024,X=q=>[q[0]*N/1024,(900-q[1])*N/1024],go=q=>follow({clientX:r.left+q[0]*k,clientY:r.top+(900-q[1])*k},true);
-  let t=0;press(...X(m.m[0]),t);p.id=-1;const own=p;for(let i=1;i<m.m.length&&p===own;i++){const a=m.m[i-1],b=m.m[i],n=Math.max(1,Math.round((m.L[i]-m.L[i-1])/34));for(let j=1;j<=n&&p===own;j++){t+=15;const q=[mixn(a[0],b[0],j/n),mixn(a[1],b[1],j/n)];glide(...X(q),t);go(q);show1();if(!still)await new Promise(r=>requestAnimationFrame(r))}}
+  let t=0;const t0=performance.now();press(...X(m.m[0]),t);p.id=-1;const own=p;for(let i=1;i<m.m.length&&p===own;i++){const a=m.m[i-1],b=m.m[i],n=Math.max(1,Math.round((m.L[i]-m.L[i-1])/34));for(let j=1;j<=n&&p===own;j++){t+=15;const q=[mixn(a[0],b[0],j/n),mixn(a[1],b[1],j/n)];glide(...X(q),t);go(q);show1();while(!still&&p===own&&performance.now()-t0<t)await new Promise(r=>requestAnimationFrame(r))}}
   if(p===own)leave();level();$('brush').style.opacity=0;ghost=false;
 }
 $('ink').onfocus=()=>{if($('ink').matches(':focus-visible'))setTimeout(()=>{tip0||=$('hint').textContent;$('hint').textContent='按 Enter 代寫下一筆，按 Tab 可到下面的工具。'})};
