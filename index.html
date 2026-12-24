@@ -79,6 +79,9 @@ main{max-width:max(1400px,72vw);margin:auto;padding:4px 24px 20px}
 .pick:nth-child(1){transform:rotate(-2deg)}.pick:nth-child(3){transform:rotate(1.6deg)}
 .pick:hover:not(:disabled){transform:translateY(-10px);color:var(--ink)}
 .pick:disabled{color:var(--ink)}
+.pick[aria-pressed=true]{transform:translateY(-10px);box-shadow:0 0 0 4px #f7c548,5px 9px 16px #1c1b1a55}
+.pick.sq[aria-pressed=true]:not(:disabled){transform:translateY(calc(var(--s)*var(--y))) rotate(45deg)!important} /* 斗方尖角朝上，浮起來會戳到問句 */
+#ask:not(.on){visibility:hidden} /* 位置先留好，問的時候紅紙才不會跳動 */
 #sheet{position:relative;width:min(100%,61vh,100vh - 290px,880px);min-width:min(100%,300px);aspect-ratio:1;box-shadow:0 0 0 13px #1f5450,3px 14px 26px 14px #1c1b1a59;margin:14px 0 16px}
 #sheet canvas{position:absolute;inset:0;width:100%;height:100%}
 #sheet{-webkit-touch-callout:none}#ink{touch-action:none;cursor:none}
@@ -155,10 +158,10 @@ input{font-size:18px;min-height:44px;border:0;border-bottom:2px solid var(--ink)
  #sheet{width:min(100% - 20px,680px,max(var(--vh) - 271px - clamp(112px,19vw,170px),250px));min-width:0;box-shadow:0 0 0 9px #1f5450,2px 8px 18px 8px #1c1b1a44;margin:10px 0}
  #hint{font-size:clamp(14px,4.1vw,17px)}
  #tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:680px}#tools button{padding:4px 2px;font-size:clamp(14px,4vw,17px)}#dip{min-width:0;min-height:46px}#done{grid-column:span 2}
- .pick{min-height:min(300px,44vh);padding:18px 10px}.gift{max-height:36vh}
+ .pick{min-height:min(300px,44vh,var(--vh) - 384px);padding:18px 10px}.gift{max-height:36vh}
  header{padding:4px 12px;gap:8px}header b{font-size:17px}header button{padding:4px 10px;font-size:14px}
 }
-@media(min-width:600px) and (max-aspect-ratio:1/1){#tools{grid-template-columns:repeat(7,minmax(0,1fr))}#done{grid-column:auto}#who{grid-template-columns:min(30vw,260px) minmax(0,1fr)}#talk{font-size:19px;padding:14px 22px 16px}.pick{min-height:min(48vh,520px)}.gift{max-height:46vh}}
+@media(min-width:600px) and (max-aspect-ratio:1/1){#tools{grid-template-columns:repeat(7,minmax(0,1fr))}#done{grid-column:auto}#who{grid-template-columns:min(30vw,260px) minmax(0,1fr)}#talk{font-size:19px;padding:14px 22px 16px}.pick{min-height:min(48vh,520px,var(--vh) - 450px)}.dia{--s:min(200px,25vw,24vh,(var(--vh) - 430px)/2.16)}.gift{max-height:46vh}}
 @media(max-width:559px){#model small{font-size:12px;line-height:1.35}#step{line-height:1.4}}
 @media(min-width:600px) and (max-aspect-ratio:5/4){#home #yin{right:-1.6em}#home{padding-top:1vh}#home .menu button{font-size:21px}#picks:not(.dia) .pick{font-size:min(9vw,7.6vh)}}
 @media(max-width:400px){header{gap:6px}header b{font-size:15px}#coins{font-size:14px}header button{padding:4px 7px;font-size:13px}}
@@ -171,7 +174,7 @@ input{font-size:18px;min-height:44px;border:0;border-bottom:2px solid var(--ink)
  #home{min-height:calc(var(--vh) - 60px)}#title{font-size:min(10vw,25vh);margin-bottom:4px}#title>span{display:inline}#yin{left:auto;right:-1.5em;top:.2em}#home p{font-size:16px;line-height:1.5}.menu{margin:10px 0 6px;gap:10px}.menu button{font-size:18px;min-height:48px;padding:4px 20px}
  #desk{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;min-height:0;align-items:start}#desk:not(.writing) #side{display:none}
  #who{height:calc(var(--vh)*.87 - 50px)}#talk{padding:4px 14px 7px;margin-bottom:10px;font-size:15px;line-height:1.5}#name{font-size:17px}#say{min-height:0}
- #mid{gap:6px}#mid h2{font-size:20px;line-height:1.25}#picks{padding:4px 0}.pick{font-size:min(10.5vh,46px);min-height:min(calc(var(--vh) - 110px),300px)}.dia{--s:min(120px,26vh)}.gift{max-height:calc(var(--vh) - 160px)}
+ #mid{gap:6px}#mid h2{font-size:20px;line-height:1.25}#picks{padding:4px 0}.pick{font-size:min(10.5vh,46px);min-height:min(var(--vh) - 162px,300px);padding:.3em .24em}.pick:not(.sq):hover:not(:disabled),.pick:not(.sq)[aria-pressed=true]{transform:none}#ask button{min-height:44px;padding:4px 18px}.dia{--s:min(120px,26vh)}.gift{max-height:calc(var(--vh) - 160px)}
  #desk.writing,#desk.solo{grid-template-columns:minmax(0,1fr) 150px;max-width:none}#desk.writing #who{display:none}
  #desk.writing #mid{grid-template:auto auto auto 1fr/auto minmax(0,1fr);gap:4px 20px}
  #desk.writing #task{grid-area:1/2}#desk.writing #hint{grid-area:2/2;font-size:14px;line-height:1.45}#desk.writing #tools,#desk.writing #after{grid-area:3/2}
@@ -193,7 +196,7 @@ input{font-size:18px;min-height:44px;border:0;border-bottom:2px solid var(--ink)
 <section id="home">
   <div>
     <h1 id="title" class="wait" aria-label="羊年春聯攤"><span><b class="tc">羊</b><b class="tc">年</b></span><span><b class="tc">春</b><b class="tc">聯</b><b class="tc">攤</b></span><i id="yin" aria-hidden="true">丁未</i></h1>
-    <p>除夕前最後一天，攤子前排了五位客人。挑對吉祥話，拿起毛筆寫給他們，字越好，紅包越厚。</p>
+    <p>除夕前最後一天，攤子前排了五位客人。挑句吉祥話，拿起毛筆寫給他們，字越好，紅包越厚。</p>
     <div class="menu"><button class="go" id="play">開攤寫春聯</button><button id="mine">寫自家大門</button></div>
     <p id="best"></p>
   </div>
@@ -202,8 +205,9 @@ input{font-size:18px;min-height:44px;border:0;border-bottom:2px solid var(--ink)
 <section id="desk" hidden>
   <div id="who"><div id="talk"><p id="name"></p><p id="say" aria-live="polite"></p></div><div id="face"></div></div>
   <div id="mid">
-    <h2 id="task"></h2>
+    <h2 id="task" aria-live="polite"></h2>
     <div id="picks"></div>
+    <div class="row" id="ask"><button id="back">再想想</button><button class="go" id="sure">確定，就寫這個</button></div>
     <div id="write" hidden style="display:contents">
       <div id="sheet"><canvas id="base"></canvas><canvas id="ink" tabindex="0" role="img" aria-label="寫字的紅紙，按住拖曳即可運筆。用鍵盤時，按 Enter 代寫下一筆"></canvas><svg id="brush" viewBox="0 0 44 310" aria-hidden="true"><defs><linearGradient id="bam"><stop stop-color="#6d3e17"/><stop offset=".35" stop-color="#e9bd74"/><stop offset="1" stop-color="#7b471b"/></linearGradient><linearGradient id="hair" x2="0" y2="1"><stop stop-color="#cdb692"/><stop offset=".3" stop-color="#4b3c33"/><stop offset=".5" stop-color="#110c0b"/></linearGradient></defs><rect x="15" y="12" width="14" height="214" rx="3" fill="url(#bam)"/><path d="M15 78h14M15 150h14" stroke="#5d3413" stroke-width="2"/><rect x="14" y="4" width="16" height="12" rx="3" fill="#7c1016"/><path d="M13 222h18l2 20H11z" fill="#2a1410"/><path d="M11 242h22q5 30-11 64-16-34-11-64z" fill="url(#hair)"/></svg><div id="seal" hidden></div></div>
       <p id="hint" aria-live="polite"></p>
@@ -661,6 +665,21 @@ const POOL=[
  ['earth','來廟裡的人，十個有九個講同一句，你猜是哪句？','恭喜發財',{'明牌在此':'噓，老夫不報明牌。','不勞而獲':'老夫只保佑認真的人。'},'猜對了！還有一個是來借廁所的。',['元寶拿去，紙做的，心意是真的。','財會到，只是跟這字一樣，要繞一下。']],
  ['earth','老夫掐指一算，接下來換哪個季節當班？寫那個字。','春',{'冬':'冬天要交班了，別再留它。','秋':'跳太快了，桃花都還沒開。'},'「春」到了，廟口的花也知道。',['花苞剛剛開了一朵，你看。','春寒料峭，字也有點抖。']]
 ].map(([a,ask,ok,no,yes,end])=>({a,n:NAMES[a],ask,ok,no,yes,end}));
+// 客人想的不是這句、你還是確定要寫時：答應的話、[寫得好, 寫得普通]
+const OFF={
+ ama:{yes:'好啦好啦，阿嬤相信你，寫就寫。',end:['字這麼漂亮，貼什麼都好看啦。','鄰居問起來，我就說是孫子挑的。']},
+ boss:{yes:'行，做生意就是要跟別人不一樣。',end:['客人都停下來看，看完順便點了蛋餅。','客人問這什麼意思，我說加蛋就告訴他。']},
+ dev:{yes:'你確定？好，那我先備份。',end:['同事都來拍照，說這是今年最誠實的公告。','我把它當成已知問題，先貼再說。']},
+ kid:{yes:'好喔，我媽問起來，我就說是你挑的。',end:['字好看到我媽忘了要罵人。','我先貼背面好了，我媽比較不會看到。']},
+ goat:{yes:'咩……好吧，今年我最大，我說可以就可以。',end:['咩，字太好看，我決定不計較了。','咩，貼高一點，大家就只會看到我的角。']},
+ cabbie:{yes:'好，上車就是緣分，你說了算。',end:['乘客笑到忘記看跳表。','乘客問我是不是認真的，我說前面左轉。']},
+ farmer:{yes:'好啦，種田的什麼場面沒看過。',end:['貼在田邊，麻雀看了都不敢下來。','拿來當稻草人的名牌，剛剛好。']},
+ nurse:{yes:'好，今晚要是很忙，我就打電話叫你來幫忙。',end:['字很漂亮，全護理站都去買乖乖了。','貼上去三分鐘，電話就響了。']},
+ bride:{yes:'好，婚都敢結了，這個有什麼不敢。',end:['婆婆看了兩秒，說字很漂亮。','司儀說，這張他來想辦法解釋。']},
+ cat:{yes:'喵。敢這樣寫，我欣賞你。',end:['喵。寫得這麼好，我就當作沒看懂。','喵，正好拿來磨爪子。']},
+ rider:{yes:'好，照單全收，這個我最會。',end:['等紅燈的時候，隔壁騎士一直問我哪裡寫的。','客人看完，多給了我一瓶水。']},
+ earth:{yes:'也罷，緣分到了，老夫就收下。',end:['字寫得好，老夫幫你跟上面說一聲。','老夫貼在廟後面，有緣人自會看到。']}
+};
 let GUESTS=[];
 // 每局抽五位：先一位只寫一個字的暖身，再四位寫四字句；客人不重複，並避開最近四局的題目與上一局的客人
 function draw(){
@@ -671,46 +690,53 @@ function draw(){
 }
 
 /* ---------- 流程 ---------- */
-let mode='home',gi=0,ci=0,first=true,imgs=[],scores=[],bonus=0,coins=0,works=[],all=[];
+let mode='home',gi=0,ci=0,first=true,word='',imgs=[],scores=[],bonus=0,coins=0,works=[],all=[];
 const views=['home','desk','own','end'];
 function show(v){bits.length=0;views.forEach(i=>$(i).hidden=i!==v);$('toHome').hidden=v==='home';$('coins').hidden=mode!=='shop';backdrop(v);scrollTo(0,0)}
 const money=()=>{$('coins').innerHTML=`<i>紅包 </i>${coins} 元`};
-function part(w){$('picks').hidden=w!=='pick';$('write').style.display=w==='write'?'contents':'none';$('write').hidden=w!=='write';$('desk').classList.toggle('writing',w==='write');stall()}
+function part(w){$('picks').hidden=$('ask').hidden=w!=='pick';$('write').style.display=w==='write'?'contents':'none';$('write').hidden=w!=='write';$('desk').classList.toggle('writing',w==='write');stall()}
 // 桌沿跟著版面走：客人圖的底邊在哪，3D 桌子的後緣就在哪
 function stall(){if(scene!=='desk'||!street)return;const r=$('face').getBoundingClientRect(),h=innerHeight;street.desk(r.height?clamp(1-(r.bottom-2)/h,.1,.9):!STACK.matches?.24:1-(document.querySelector('header').getBoundingClientRect().bottom-2)/h,$('desk').classList.contains('writing'))}
 function openShop(){mode='shop';GUESTS=draw();need(GUESTS.map(g=>g.ok).join(''));gi=0;coins=0;works=[];all=[];money();street?.clear();$('who').hidden=$('strip').hidden=false;$('desk').classList.remove('solo');show('desk');guest()}
 function guest(){
   const g=GUESTS[gi];first=true;ci=0;imgs=[];scores=[];bonus=0;
   $('bar').textContent=`客人 ${gi+1}／${GUESTS.length}`;$('name').textContent=g.n;$('say').textContent=g.ask;face(g.a,1);
-  $('task').textContent=`幫${g.n}挑一句`;part('pick');$('after').hidden=true;$('strip').style.visibility='hidden';
-  const o=[g.ok,...Object.keys(g.no)].sort(()=>Math.random()-.5);$('picks').classList.toggle('dia',g.ok.length===1);$('picks').replaceChildren(...o.map(t=>{const b=document.createElement('button');b.className='pick';const w=document.createElement('span');w.textContent=t;b.append(w);if(t.length===1)b.classList.add('sq');b.onclick=()=>pick(t,b);return b}));$('picks').firstChild.focus({preventScroll:true});
+  part('pick');$('after').hidden=true;$('strip').style.visibility='hidden';
+  const o=[g.ok,...Object.keys(g.no)].sort(()=>Math.random()-.5);$('picks').classList.toggle('dia',g.ok.length===1);$('picks').replaceChildren(...o.map(t=>{const b=document.createElement('button');b.className='pick';const w=document.createElement('span');w.textContent=t;b.append(w);if(t.length===1)b.classList.add('sq');b.onclick=()=>pick(t);return b}));ask('');$('picks').firstChild.focus({preventScroll:true});
 }
-async function pick(t,b){
-  const g=GUESTS[gi];
-  if(t!==g.ok){first=false;b.disabled=true;$('say').textContent=g.no[t];face(g.a,0);tone(147,0,.35);return}
-  if(first){coins+=50;street?.coin()}money();face(g.a,1);$('say').textContent=g.yes+(first?'（挑對了，先給 50 元訂金）':'');chime(3);$('strip').style.visibility='';for(const q of $('picks').children)q.disabled=true;await need(g.ok);if(mode!=='shop'||GUESTS[gi]!==g||$('desk').hidden)return;part('write');writeShop();
+// 沒有非選不可的標準答案：客人想的不是這句就再問一次，確定了照樣寫
+function ask(t){$('ask').classList.toggle('on',!!t);for(const q of $('picks').children)q.setAttribute('aria-pressed',q.textContent===t);$('task').textContent=t?`真的要寫「${t}」嗎？`:`幫${GUESTS[gi].n}挑一句`}
+function pick(t){
+  const g=GUESTS[gi];if(t===g.ok)return take(t);
+  first=false;word=t;ask(t);$('say').textContent=g.no[t];face(g.a,0);tone(147,0,.35);
+}
+$('sure').onclick=()=>take(word);
+$('back').onclick=()=>{const g=GUESTS[gi],b=$('picks').querySelector('[aria-pressed=true]');ask('');$('say').textContent=g.ask;face(g.a,1);b.focus({preventScroll:true})};
+async function take(t){
+  const g=GUESTS[gi];word=t;if(first){coins+=50;street?.coin()}money();face(g.a,1);$('say').textContent=(t===g.ok?g:OFF[g.a]).yes+(first?'（正合心意，先給 50 元訂金）':'');chime(3);
+  ask('');$('strip').style.visibility='';for(const q of $('picks').children)q.disabled=true;await need(t);if(mode!=='shop'||GUESTS[gi]!==g||$('desk').hidden)return;part('write');writeShop();
 }
 const hint=()=>{const s=mode==='shop';tip0='';$('hint').textContent=W.guide?(W.order&&W.sd!==false?'跟著亮起的筆畫寫。':'照著底下的字描。')+(s?'關掉描紅再寫，賞金加倍。':'慢走筆畫粗，快走出飛白。'):s?'盲寫中，這個字的賞金加倍。':'盲寫中，看著範本寫。'};
 const CN='一二三四五六七';
-function writeShop(){const a=[...GUESTS[gi].ok];$('task').textContent=a.length>1?`寫「${a[ci]}」，第${CN[ci]}字，共${CN[a.length-1]}字`:`寫「${a[ci]}」`;setChar(a[ci]);if(a[ci+1])strokesOf(a[ci+1]);hint();$('ink').focus({preventScroll:true});drawStrip($('strip'),a,imgs,ci)}
+function writeShop(){const a=[...word];$('task').textContent=a.length>1?`寫「${a[ci]}」，第${CN[ci]}字，共${CN[a.length-1]}字`:`寫「${a[ci]}」`;setChar(a[ci]);if(a[ci+1])strokesOf(a[ci+1]);hint();$('ink').focus({preventScroll:true});drawStrip($('strip'),a,imgs,ci)}
 const snap=()=>{const c=mk(320),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(dryCv,0,0,320,320);return c};
 $('done').onclick=()=>{
   const s=grade();if(s===null){$('hint').textContent='紙上還沒什麼墨，先在紅紙上按住拖曳寫幾筆。';return}
   W.lock=true;drawBase();$('brush').style.opacity=0;const r=rankOf(s),blind=!W.peeked;$('seal').innerHTML=`<b>${r[1]}</b>${s} 分`;$('seal').hidden=false;
   $('tools').hidden=true;$('after').hidden=false;chime(s>=85?5:s>=68?4:s>=48?3:2);if(s>=68){const b=$('sheet').getBoundingClientRect();sprinkle(b.x+b.width/2,b.y+b.height/2,s>=85?70:30,GOLD,1.15)}
-  if(mode==='shop'){const a=[...GUESTS[gi].ok];imgs[ci]=snap();scores[ci]={s,pay:s*(blind?2:1)};drawStrip($('strip'),a,imgs,-1);
+  if(mode==='shop'){const a=[...word];imgs[ci]=snap();scores[ci]={s,pay:s*(blind?2:1)};drawStrip($('strip'),a,imgs,-1);
     $('hint').textContent=`${r[2]}。賞金 ${scores[ci].pay} 元${blind?'（盲寫加倍）':''}`;$('next').textContent=ci<a.length-1?'寫下一個字':'交給客人'}
   else{D.img[cell.k]=snap();saveDoor();$('hint').textContent=r[2];$('next').textContent=nextCell()?'寫下一格':'貼上大門'}
   $('next').focus({preventScroll:true});
 };
-$('again').onclick=()=>{if(mode==='shop'){imgs[ci]=null;drawStrip($('strip'),[...GUESTS[gi].ok],imgs,ci);hint()}fresh();follow1()};
+$('again').onclick=()=>{if(mode==='shop'){imgs[ci]=null;drawStrip($('strip'),[...word],imgs,ci);hint()}fresh();follow1()};
 $('next').onclick=()=>{
   if(mode==='own'){const n=nextCell();n?openCell(n):flow(openOwn);return}
-  const g=GUESTS[gi],a=[...g.ok];
+  const g=GUESTS[gi],a=[...word];
   if($('next').dataset.go){if(gi>=GUESTS.length-1)return flow(finish);delete $('next').dataset.go;$('again').hidden=false;gi++;guest();return} // 收攤時按鈕維持原樣，等墨暈蓋住才換頁
   if(ci<a.length-1){ci++;writeShop();return}
   const avg=scores.reduce((t,x)=>t+x.s,0)/a.length,pay=scores.reduce((t,x)=>t+x.pay,0);coins+=pay;money();street?.pay(pay);all.push(...scores.map(x=>x.s));works.push({a,imgs:[...imgs],n:g.n});
-  $('say').textContent=g.end[avg>=60?0:1];face(g.a,avg>=48?1:0);{const n=document.createElement('b');n.textContent=` ${pay} `;$('task').replaceChildren(`${g.n}包了`,n,'元紅包給你')}
+  $('say').textContent=(word===g.ok?g:OFF[g.a]).end[avg>=60?0:1];face(g.a,avg>=48?1:0);{const n=document.createElement('b');n.textContent=` ${pay} `;$('task').replaceChildren(`${g.n}包了`,n,'元紅包給你')}
   const c=mk(1);part('');drawStrip(c,a,imgs);c.className='gift';$('picks').classList.remove('dia');$('picks').replaceChildren(c);$('picks').hidden=false;$('strip').style.visibility='hidden';stall();
   $('after').hidden=false;$('again').hidden=true;$('next').dataset.go=1;$('next').textContent=gi<GUESTS.length-1?'招呼下一位客人':'收攤數紅包';chime(5);
 };
