@@ -171,7 +171,7 @@ input{font-size:18px;min-height:44px;border:0;border-bottom:2px solid var(--ink)
  #sheet{grid-area:1/1/5/2;width:min(calc(var(--vh) - 84px),44vw);min-width:0;margin:9px;box-shadow:0 0 0 9px #1f5450,2px 6px 14px 8px #1c1b1a44}
  #tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(64px,50% - 3px),1fr));gap:6px;width:100%}#tools button{padding:2px;font-size:14px;min-height:44px}#dip{min-width:0}#done{grid-column:span 2}#seal b{font-size:32px}
  #side{margin-top:0;gap:0}#strip{display:none}#model{gap:4px}#model h3{display:none}#demo{width:min(118px,32vh)}#step{font-size:14px;line-height:1.4}#model .row{gap:4px}#model button{padding:2px 4px;font-size:14px}#model small{font-size:12px;line-height:1.35}
- #own{align-items:start}#own h2{font-size:30px}#doorWrap{max-width:380px}
+ #model small{background:#f7f4ecd9;border-radius:var(--rough);padding:2px 4px}#own{align-items:start}#own h2{font-size:30px}#doorWrap{max-width:380px}
  #end:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:center;min-height:calc(var(--vh) - 60px)}#end h2{font-size:26px;margin:0;align-self:end}#money{font-size:17px}#end .row{gap:8px}#gallery{grid-area:1/2/3/3;margin:0 auto}#gallery canvas{width:min(70%,9.6vh);margin-bottom:2px}#gallery figcaption{font-size:13px;white-space:nowrap}#crowd{grid-area:3/2/5/3;width:min(100%,96vh);margin:0 auto}
 }
 @media(max-height:350px) and (min-width:560px) and (max-width:720px){#desk.writing #task{position:absolute;clip-path:inset(50%)}}
@@ -440,7 +440,7 @@ function lead(){const o=W.order&&W.sd;W.data=o?W.sd.d:null;aim(o?W.sd:W.font);dr
 function setChar(ch){
   W.ch=ch;W.sd=null;W.font=form(c=>glyph(c,ch,0,0,N*Q2,'#000'));fresh();model(null);
   strokesOf(ch).then(d=>{
-    if(W.ch!==ch)return;if(!d){W.sd=false;drawModel();return} // false：查過了，沒有資料
+    if(W.ch!==ch)return;if(!d){W.sd=false;drawModel();if(!W.lock)hint();return} // false：查過了，沒有資料
     W.sd={d,...form(c=>{em(c,N*Q2);d.paths.forEach(q=>c.fill(q))})};model(d);if(!W.count)lead(); // 已經下筆就不換描紅底稿
   });
 }
@@ -472,8 +472,8 @@ const PLAIN='原字型，先寫哪一筆都可以';
 const M={d:null,i:0,t:0,mode:'',raf:0,last:0}; // i：已寫完幾筆；t：目前這筆的進度
 function drawModel(){
   const c=$('demo').getContext('2d'),S=440,d=M.d;c.fillStyle='#faf7f0';c.fillRect(0,0,S,S);c.strokeStyle='rgba(179,38,28,.38)';c.lineWidth=1.5;c.setLineDash([8,8]);c.beginPath();for(const[x,y,X,Y]of[[S/2,0,S/2,S],[0,S/2,S,S/2],[0,0,S,S],[S,0,0,S]]){c.moveTo(x,y);c.lineTo(X,Y)}c.stroke();c.setLineDash([]);
-  $('model').classList.toggle('plain',!W.order);$('mTitle').textContent=W.order?'筆順範本':'字型範本';$('demo').setAttribute('aria-label',W.order?'筆順示範':`「${W.ch}」的字型範本`);
-  if(!W.order||W.sd===false){glyph(c,W.ch,0,0,S,'#1c1b1a');$('step').textContent=W.order?'這個字沒有筆順資料':PLAIN;return}
+  const on=W.order&&W.sd!==false;$('model').classList.toggle('plain',!on);$('mTitle').textContent=on?'筆順範本':'字型範本';$('demo').setAttribute('aria-label',on?'筆順示範':`「${W.ch}」的字型範本`);
+  if(!on){glyph(c,W.ch,0,0,S,'#1c1b1a');$('step').textContent=W.order?'這個字沒有筆順資料':PLAIN;return}
   if(!d){$('step').textContent='載入筆順中';return}const n=d.paths.length;c.save();em(c,S);
   d.paths.forEach((q,i)=>{c.fillStyle=i<M.i?'#1c1b1a':'rgba(28,27,26,.15)';c.fill(q)});
   if(M.i<n&&M.t>0){const{m,L,len}=d.med[M.i],go=len*M.t;c.save();c.clip(d.paths[M.i]);c.strokeStyle='#b3261c';c.lineWidth=170;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(...m[0]);for(let i=1;i<m.length;i++){if(L[i]<=go){c.lineTo(...m[i]);continue}const f=(go-L[i-1])/(L[i]-L[i-1]||1);c.lineTo(m[i-1][0]+(m[i][0]-m[i-1][0])*f,m[i-1][1]+(m[i][1]-m[i-1][1])*f);break}c.stroke();c.restore();if(M.t>=1){c.fillStyle='#b3261c';c.fill(d.paths[M.i])}}
@@ -668,7 +668,7 @@ function show(v){bits.length=0;views.forEach(i=>$(i).hidden=i!==v);$('toHome').h
 const money=()=>{$('coins').innerHTML=`<i>紅包 </i>${coins} 元`};
 function part(w){$('picks').hidden=w!=='pick';$('write').style.display=w==='write'?'contents':'none';$('write').hidden=w!=='write';$('desk').classList.toggle('writing',w==='write');stall()}
 // 桌沿跟著版面走：客人圖的底邊在哪，3D 桌子的後緣就在哪
-function stall(){if(scene!=='desk'||!street)return;const r=$('face').getBoundingClientRect(),h=innerHeight;street.desk(r.height?clamp(1-(r.bottom-2)/h,.1,.9):!STACK.matches?.24:1-58/h,$('desk').classList.contains('writing'))}
+function stall(){if(scene!=='desk'||!street)return;const r=$('face').getBoundingClientRect(),h=innerHeight;street.desk(r.height?clamp(1-(r.bottom-2)/h,.1,.9):!STACK.matches?.24:1-(document.querySelector('header').getBoundingClientRect().bottom-2)/h,$('desk').classList.contains('writing'))}
 function openShop(){mode='shop';GUESTS=draw();need(GUESTS.map(g=>g.ok).join(''));gi=0;coins=0;works=[];all=[];money();street?.clear();$('who').hidden=$('strip').hidden=false;$('desk').classList.remove('solo');show('desk');guest()}
 function guest(){
   const g=GUESTS[gi];first=true;ci=0;imgs=[];scores=[];bonus=0;
@@ -681,7 +681,7 @@ async function pick(t,b){
   if(t!==g.ok){first=false;b.disabled=true;$('say').textContent=g.no[t];face(g.a,0);tone(147,0,.35);return}
   if(first){coins+=50;street?.coin()}money();face(g.a,1);$('say').textContent=g.yes+(first?'（挑對了，先給 50 元訂金）':'');chime(3);$('strip').style.visibility='';for(const q of $('picks').children)q.disabled=true;await need(g.ok);if(mode!=='shop'||GUESTS[gi]!==g||$('desk').hidden)return;part('write');writeShop();
 }
-const hint=()=>{const s=mode==='shop';tip0='';$('hint').textContent=W.guide?(W.order?'跟著亮起的筆畫寫。':'照著底下的字描。')+(s?'關掉描紅再寫，賞金加倍。':'慢走筆畫粗，快走出飛白。'):s?'盲寫中，這個字的賞金加倍。':'盲寫中，看著範本寫。'};
+const hint=()=>{const s=mode==='shop';tip0='';$('hint').textContent=W.guide?(W.order&&W.sd!==false?'跟著亮起的筆畫寫。':'照著底下的字描。')+(s?'關掉描紅再寫，賞金加倍。':'慢走筆畫粗，快走出飛白。'):s?'盲寫中，這個字的賞金加倍。':'盲寫中，看著範本寫。'};
 const CN='一二三四五六七';
 function writeShop(){const a=[...GUESTS[gi].ok];$('task').textContent=a.length>1?`寫「${a[ci]}」，第${CN[ci]}字，共${CN[a.length-1]}字`:`寫「${a[ci]}」`;setChar(a[ci]);if(a[ci+1])strokesOf(a[ci+1]);hint();$('ink').focus({preventScroll:true});drawStrip($('strip'),a,imgs,ci)}
 const snap=()=>{const c=mk(320),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(dryCv,0,0,320,320);return c};
