@@ -707,7 +707,7 @@ $('again').onclick=()=>{if(mode==='shop'){imgs[ci]=null;drawStrip($('strip'),[..
 $('next').onclick=()=>{
   if(mode==='own'){const n=nextCell();n?openCell(n):flow(openOwn);return}
   const g=GUESTS[gi],a=[...g.ok];
-  if($('next').dataset.go){delete $('next').dataset.go;$('again').hidden=false;gi++;gi<GUESTS.length?guest():flow(finish);return}
+  if($('next').dataset.go){if(gi>=GUESTS.length-1)return flow(finish);delete $('next').dataset.go;$('again').hidden=false;gi++;guest();return} // 收攤時按鈕維持原樣，等墨暈蓋住才換頁
   if(ci<a.length-1){ci++;writeShop();return}
   const avg=scores.reduce((t,x)=>t+x.s,0)/a.length,pay=scores.reduce((t,x)=>t+x.pay,0);coins+=pay;money();street?.pay(pay);all.push(...scores.map(x=>x.s));works.push({a,imgs:[...imgs],n:g.n});
   $('say').textContent=g.end[avg>=60?0:1];face(g.a,avg>=48?1:0);{const n=document.createElement('b');n.textContent=` ${pay} `;$('task').replaceChildren(`${g.n}包了`,n,'元紅包給你')}
