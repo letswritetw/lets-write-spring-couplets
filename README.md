@@ -22,7 +22,9 @@
 
 整個遊戲就是一個 `index.html`，沒有建置步驟。
 
-需要連網載入字型、three.js 與筆順資料。`share.jpg` 是分享到社群時的預覽圖。
+需要連網載入字型、three.js 與筆順資料。
+
+`share.jpg` 是分享到社群時的預覽圖。
 
 ```
 python -m http.server 8000
