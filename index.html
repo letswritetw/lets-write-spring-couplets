@@ -829,8 +829,10 @@ async function openCell(q){
   cell=q;await need(q.ch);street?.clear();show('desk');$('toHome').hidden=false;$('who').hidden=$('strip').hidden=true;$('desk').classList.add('solo');$('again').hidden=false;delete $('next').dataset.go;
   part('write');$('task').textContent=`寫「${q.ch}」`;setChar(q.ch);hint();$('ink').focus({preventScroll:true});
 }
-const reveal=i=>$(i).scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'}); // 已經看得到就不會動
-function change(t){D.t=t;D.img={};saveDoor();openOwn()}
+// 收起手機鍵盤，免得蓋住門和提示；電腦上游標留著。有收鍵盤時回傳 true
+const tuck=()=>{const e=document.activeElement,k=matchMedia('(pointer:coarse)').matches&&e?.tagName==='INPUT';if(k)e.blur();return k};
+const reveal=i=>$(i).scrollIntoView({behavior:tuck()||still?'auto':'smooth',block:'nearest'}); // 已經看得到就不會動；收鍵盤會打斷平滑捲動，直接跳過去
+function change(t){tuck();D.t=t;D.img={};saveDoor();openOwn()}
 $('sets').replaceChildren(...SETS.map(s=>{const b=document.createElement('button');b.textContent=`${s[1]}，${s[2]}（${s[0]}）`;b.dataset.k=s.join();b.onclick=()=>change(s);return b}));
 $('custom').onsubmit=e=>{
   e.preventDefault();const t=[0,1,2,3].map(i=>$('c'+i).value.replace(/[\s\p{P}]/gu,''));
