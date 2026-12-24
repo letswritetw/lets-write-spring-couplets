@@ -95,6 +95,7 @@ main{max-width:max(1400px,72vw);margin:auto;padding:4px 24px 20px}
 #dip i{position:absolute;inset:7px;border-radius:8px;background:radial-gradient(ellipse at 35% 20%,#55535a,#0b0a0c 45%)}
 #tools{flex-wrap:nowrap;width:max-content} /* 比紅紙寬時往兩側長，維持一行 */
 #hint{text-align:center;min-height:1.6em}
+#again[hidden]+#view{display:none} /* 收紅包時沒有字可以對照 */
 
 #desk:not(.writing) #side{visibility:hidden}
 #side{display:grid;gap:16px;justify-items:center;align-self:start;margin-top:3vh}
@@ -161,22 +162,23 @@ input{font-size:18px;min-height:44px;border:0;border-bottom:2px solid var(--ink)
  #model{--d:clamp(112px,19vw,170px);grid-template-columns:var(--d) minmax(0,1fr);gap:2px 14px;align-items:center;text-align:left;max-width:680px}
  #demo{grid-row:1/5;width:100%}#model small{color:var(--ink)}#model h3{display:none}#model .row{justify-content:flex-start}
  #model.plain #step{grid-row:1/5}
- #sheet{width:min(100% - 20px,680px,max(var(--vh) - 274px - clamp(112px,19vw,170px),250px));min-width:0;box-shadow:0 0 0 9px #1f5450,2px 8px 18px 8px #1c1b1a44;margin:10px 0}
+ #sheet{width:min(100% - 20px,680px,max(var(--vh) - 274px - clamp(112px,19vw,170px),230px));min-width:0;box-shadow:0 0 0 9px #1f5450,2px 8px 18px 8px #1c1b1a44;margin:10px 0}
  #hint{font-size:clamp(14px,4.1vw,17px)}
  #tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:680px}#tools button{padding:4px 2px;font-size:clamp(14px,4vw,17px)}#dip{min-width:0;min-height:46px}#done{grid-column:span 2}
  .pick{min-height:min(300px,44vh,var(--vh) - 386px);padding:18px 10px}.gift{max-height:36vh}
  header{padding:4px 12px;gap:8px}header b{font-size:17px}header button{padding:4px 10px;font-size:14px}
 }
 @media(min-width:600px) and (max-aspect-ratio:1/1){#tools{grid-template-columns:repeat(7,minmax(0,1fr))}#done{grid-column:auto}#who{grid-template-columns:min(30vw,260px) minmax(0,1fr)}#talk{font-size:19px;padding:14px 22px 16px}.pick{min-height:min(48vh,520px,var(--vh) - 450px)}.dia{--s:min(200px,25vw,24vh,(var(--vh) - 430px)/2.16)}.gift{max-height:46vh}}
-@media(max-width:559px){#model small{font-size:12px;line-height:1.35}#step{line-height:1.4}#end .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#end .row button{padding:4px 2px;font-size:clamp(13px,4vw,17px)}}
+@media(max-width:559px){#model small{font-size:12px;line-height:1.35}#step{line-height:1.4}#end .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#end .row button{padding:4px 2px;font-size:clamp(13px,4vw,17px)}#seal{padding:3px 9px;border-width:2px;box-shadow:0 0 0 3px #faf3e6;font-size:13px;line-height:1.4}#seal b{font-size:26px}#desk.writing #after{flex-wrap:nowrap;gap:8px}#desk.writing #after button{padding:4px 2.8vw;font-size:clamp(14px,4vw,17px)}}
 @media(min-width:600px) and (max-aspect-ratio:5/4){#home #yin{right:-1.6em}#home{padding-top:1vh}#home .menu button{font-size:21px}#picks:not(.dia) .pick{font-size:min(9vw,7.6vh)}}
 @media(max-width:400px){header{gap:6px}header b{font-size:15px}#coins{font-size:14px}header button{padding:4px 7px;font-size:13px}}
 @media(max-width:350px){#home #yin{right:-.85em}#gallery{margin-top:8px}#coins i{display:none}#who{grid-template-columns:112px minmax(0,1fr);gap:14px}#talk{font-size:15px}#hint{font-size:13.5px}}
 /* 矮的直拿手機：筆順範本壓成一排，高度讓給紅紙 */
 @media(max-width:559px) and (max-height:620px){#model{--d:76px;gap:0 10px;grid-template-columns:var(--d) minmax(0,1fr) auto}#demo{grid-row:1/3}#step{font-size:15px}#model.plain #step{grid-row:1/3}#model .row{grid-area:1/3}#model small{grid-area:2/2/3/4}#sPrev,#sNext{display:none}
- #desk.writing #task{position:absolute;clip-path:inset(50%)}#sheet{width:min(100% - 20px,max(var(--vh) - 310px,200px))}#who{grid-template-columns:124px minmax(0,1fr);margin-bottom:6px}.pick{padding:10px 8px}#money{font-size:min(4.2vw,17px)}#note:empty{min-height:0;margin:0}}
+ #desk.writing #task{position:absolute;clip-path:inset(50%)}#sheet{width:min(100% - 20px,max(var(--vh) - 312px,180px))}#who{grid-template-columns:124px minmax(0,1fr);margin-bottom:6px}.pick{padding:10px 8px}#money{font-size:min(4.2vw,17px)}#note:empty{min-height:0;margin:0}}
+@media(max-width:559px) and (max-height:556px){#who{grid-template-columns:112px minmax(0,1fr)}#picks{padding:6px 0}.pick:not(.sq){font-size:36px}.gift{max-height:32vh}#gallery canvas{width:min(70%,8vh)}}
 /* 再矮一點：範本移到工具下面，紅紙和按鈕才能同時看到 */
-@media(max-width:559px) and (max-height:500px){#side{order:0}#sheet{width:min(100% - 20px,max(var(--vh) - 232px,190px))}#who{grid-template-columns:100px minmax(0,1fr)}#picks{padding:6px 0}.pick:not(.sq){font-size:30px}.dia{--s:22vw}.gift{max-height:30vh}#gallery canvas{width:min(70%,7.2vh)}#crowd{width:58vh}}
+@media(max-width:559px) and (max-height:500px){#side{order:0}#sheet{width:min(100% - 20px,max(var(--vh) - 232px,190px))}#who{grid-template-columns:100px minmax(0,1fr)}.pick:not(.sq){font-size:30px}.dia{--s:22vw}.gift{max-height:30vh}#gallery canvas{width:min(70%,7.2vh)}#crowd{width:58vh}}
 /* 手機橫拿：高度只有三、四百，改成左右並排 */
 @media(max-height:520px) and (min-width:560px){
  header{padding:3px 14px;gap:8px}header b{font-size:17px}header button{padding:2px 10px;font-size:14px}
@@ -189,7 +191,7 @@ input{font-size:18px;min-height:44px;border:0;border-bottom:2px solid var(--ink)
  #desk.writing #mid{grid-template:auto auto auto 1fr/auto minmax(0,1fr);gap:4px 20px}
  #desk.writing #task{grid-area:1/2}#desk.writing #hint{grid-area:2/2;font-size:14px;line-height:1.45}#desk.writing #tools,#desk.writing #after{grid-area:3/2}
  #sheet{grid-area:1/1/5/2;width:min(calc(var(--vh) - 84px),44vw);min-width:0;margin:9px;box-shadow:0 0 0 9px #1f5450,2px 6px 14px 8px #1c1b1a44}
- #tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(64px,50% - 3px),1fr));gap:6px;width:100%}#tools button{padding:2px;font-size:14px;min-height:44px}#dip{min-width:0}#done{grid-column:span 2}#seal b{font-size:32px}
+ #tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(64px,50% - 3px),1fr));gap:6px;width:100%}#tools button{padding:2px;font-size:14px;min-height:44px}#dip{min-width:0}#done{grid-column:span 2}#seal{padding:3px 9px;border-width:2px;box-shadow:0 0 0 3px #faf3e6;font-size:13px;line-height:1.4}#seal b{font-size:26px}
  #side{margin-top:0;gap:0}#strip{display:none}#model{gap:4px}#model h3{display:none}#demo{width:min(118px,32vh)}#step{font-size:14px;line-height:1.4}#model .row{gap:4px}#model button{padding:2px 4px;font-size:14px}#model small{font-size:12px;line-height:1.35}
  #model small{background:#f7f4ecd9;border-radius:var(--rough);padding:2px 4px}#own{align-items:start;grid-template-columns:auto minmax(0,1fr);gap:24px}#own h2{font-size:30px}#doorWrap{width:calc((var(--vh) - 84px)*.849);max-width:none;position:sticky;top:13px}
  #acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#acts button{padding:4px 2px;font-size:15px}
@@ -235,7 +237,7 @@ input{font-size:18px;min-height:44px;border:0;border-bottom:2px solid var(--ink)
         <button class="go" id="done">寫好了</button>
       </div>
     </div>
-    <div class="row" id="after" hidden><button id="again">重寫這個字</button><button class="go" id="next"></button></div>
+    <div class="row" id="after" hidden><button id="again">重寫這個字</button><button id="view"></button><button class="go" id="next"></button></div>
   </div>
   <div id="side">
     <div id="model"><h3 id="mTitle">筆順範本</h3><canvas id="demo" width="440" height="440" role="img" aria-label="筆順示範"></canvas>
@@ -482,7 +484,7 @@ function drawBase(){
     sheetCv=mk(1);const b=hd(sheetCv);paper(b,0,0,N,N,21);b.strokeStyle='rgba(240,205,140,.8)';b.lineWidth=2.5;b.strokeRect(12,12,N-24,N-24);
     b.strokeStyle='rgba(240,205,140,.42)';b.setLineDash([9,9]);b.lineWidth=1.3;b.beginPath();for(const[x,y,X,Y]of[[240,12,240,468],[12,240,468,240],[12,12,468,468],[468,12,12,468]]){b.moveTo(x,y);b.lineTo(X,Y)}b.stroke();
   }
-  base.drawImage(sheetCv,0,0,N,N);if(!W.guide||!W.guideCv)return;
+  base.drawImage(sheetCv,0,0,N,N);if(!(W.lock?W.view:W.guide)||!W.guideCv)return;
   base.globalAlpha=.5;base.drawImage(W.guideCv,0,0,N,N);base.globalAlpha=1;
   const d=W.data,i=W.count;if(!d||i>=d.paths.length||W.lock)return; // 亮出下一筆
   base.save();em(base,N);base.fillStyle='rgba(248,214,150,.92)';base.fill(d.paths[i]);base.restore();mark(base,N,d,i,'#1c1b1a','#f8d696',30);
@@ -611,6 +613,8 @@ $('undo').onclick=()=>{if(W.lock||p)return;const u=W.lines.pop();if(u){cancelAni
 $('wipe').onclick=()=>{fresh();follow1()};
 $('size').onclick=()=>{const s=[[.72,'小'],[1,'中'],[1.35,'大']],i=(s.findIndex(a=>a[0]===W.scale)+1)%3;W.scale=s[i][0];$('size').textContent='筆：'+s[i][1]};
 $('guide').onclick=()=>{W.guide=!W.guide;if(W.guide&&W.lines.length)W.peeked=true;$('guide').setAttribute('aria-pressed',W.guide);$('guide').textContent='描紅：'+(W.guide?'開':'關');drawBase();hint()};
+// 評分後的描紅開關：只管眼前這張看不看得到底字，不動分數，也不改下一個字的設定
+const view=on=>{W.view=on;$('view').setAttribute('aria-pressed',on);$('view').textContent='描紅：'+(on?'開':'關');drawBase()};$('view').onclick=()=>view(!W.view);
 const orderTxt=()=>{$('order').setAttribute('aria-pressed',W.order);$('order').textContent='筆順：'+(W.order?'開':'關')};orderTxt();
 $('order').onclick=()=>{if(W.lock||p||ghost)return;W.order=!W.order;store.set('chunlian-order',W.order);orderTxt();lead();hint();M.i=0;if(W.count&&M.d)follow1();else run('all')};
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!$('desk').hidden&&!/INPUT/.test(e.target.tagName)){e.preventDefault();$('undo').click()}});
@@ -742,7 +746,7 @@ function writeShop(){const a=[...word];$('task').textContent=a.length>1?`寫「$
 const snap=()=>{const c=mk(320),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(dryCv,0,0,320,320);return c};
 $('done').onclick=()=>{
   const s=grade();if(s===null){$('hint').textContent='紙上還沒什麼墨，先在紅紙上按住拖曳寫幾筆。';return}
-  W.lock=true;drawBase();$('brush').style.opacity=0;const r=rankOf(s),blind=!W.peeked;$('seal').innerHTML=`<b>${r[1]}</b>${s} 分`;$('seal').hidden=false;
+  W.lock=true;view(W.guide);$('brush').style.opacity=0;const r=rankOf(s),blind=!W.peeked;$('seal').innerHTML=`<b>${r[1]}</b>${s} 分`;$('seal').hidden=false;
   $('tools').hidden=true;$('after').hidden=false;chime(s>=85?5:s>=68?4:s>=48?3:2);if(s>=68){const b=$('sheet').getBoundingClientRect();sprinkle(b.x+b.width/2,b.y+b.height/2,s>=85?70:30,GOLD,1.15)}
   if(mode==='shop'){const a=[...word];imgs[ci]=snap();scores[ci]={s,pay:s*(blind?2:1)};drawStrip($('strip'),a,imgs,-1);
     $('hint').textContent=`${r[2]}。賞金 ${scores[ci].pay} 元${blind?'（盲寫加倍）':''}`;$('next').textContent=ci<a.length-1?'寫下一個字':'交給客人'}
