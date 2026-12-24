@@ -605,7 +605,7 @@ function soft(x,y){ // 走了一段才算離開原地，手抖不算
   p.q+=(Q0-p.q)*(1-Math.exp(-Math.hypot(x-p.x,y-p.y)/20));sink(p.q);return p.q;
 }
 function leave(){
-  const L={P:p.P,B:W.max*W.scale,lv:p.lv,seed:101+W.lines.length*37};p=null;rub(0);sink(0);W.lines.push(L);lay1(lay,L);drawBase();follow1();
+  const L={P:p.P,B:W.max*W.scale,lv:p.lv,seed:101+W.lines.length*37,soft:p.q>0};p=null;rub(0);sink(0);W.lines.push(L);lay1(lay,L);drawBase();follow1();
   if(still){wet.clearRect(0,0,N,N);return show1(0)}const t0=performance.now();(function f(){const a=1-(performance.now()-t0)/190;show1(Math.max(0,a));if(a>0)settle=requestAnimationFrame(f);else wet.clearRect(0,0,N,N)})();
 }
 $('ink').onpointerdown=e=>{
@@ -638,8 +638,13 @@ const view=on=>{W.view=on;$('view').setAttribute('aria-pressed',on);$('view').te
 const orderTxt=()=>{$('order').setAttribute('aria-pressed',W.order);$('order').textContent='筆順：'+(W.order?'開':'關')};orderTxt();
 $('order').onclick=()=>{if(W.lock||p||ghost)return;W.order=!W.order;store.set('chunlian-order',W.order);orderTxt();lead();hint();M.i=0;if(W.count&&M.d)follow1();else run('all')};
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!$('desk').hidden&&!/INPUT/.test(e.target.tagName)){e.preventDefault();$('undo').click()}});
+// 頓筆只求好看：有停頓過的字，評分時改用沒停頓的粗細重畫一份來比；觸控筆的筆壓照算
+function plain(){
+  if(!W.lines.some(L=>L.soft&&L.P.some(q=>q[3]>Q0+.01)))return dryCv;
+  const cv=mk(1),c=hd(cv);W.lines.forEach(L=>lay1(c,L.soft?{...L,P:L.P.map(q=>[q[0],q[1],q[2],Q0,q[4]])}:L));return cv;
+}
 function grade(){
-  const u=maskOf(dryCv),U=sum(u);if(U<25)return null;const got=grow(u,3);
+  const u=maskOf(plain()),U=sum(u);if(U<25)return null;const got=grow(u,3);
   return Math.max(...[W.font,W.sd].filter(Boolean).map(({m:g})=>{ // 兩種字形都算數，取較像的那個
     const G=sum(g),near=grow(g,2);let a=0,b=0;for(let i=0;i<14400;i++){a+=g[i]&got[i];b+=u[i]&near[i]}
     const cover=a/G,clean=b/U,fat=clamp(1.9-U/G*.5);
