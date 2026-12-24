@@ -110,7 +110,8 @@ main{max-width:max(1400px,72vw);margin:auto;padding:4px 24px 20px}
 @keyframes give{from{transform:translateY(40px) rotate(-3deg);opacity:0}}
 
 #own{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-#msg{min-height:1.65em}
+#msg{min-height:1.65em;margin:-10px 0 8px;scroll-margin:12px}#acts{justify-content:flex-start}
+#cells .side::after{content:"";position:absolute;inset:0 -14px} /* 對聯的格子小，左右多留一點可以按的範圍 */
 #own h2,#end h2{color:var(--indigo);font-size:46px;line-height:1.15;margin-bottom:10px}
 #doorWrap{position:relative;max-width:calc((var(--vh) - 128px)*.849);justify-self:center;width:calc(100% - 24px);box-shadow:0 0 0 10px #f7f4ec,0 0 0 13px var(--jade),6px 14px 26px 10px #1c1b1a44;margin:12px}
 #doorWrap canvas{display:block;width:100%;height:auto}
@@ -144,7 +145,8 @@ input{font-size:18px;min-height:44px;border:0;border-bottom:2px solid var(--ink)
 @media(max-width:860px) and (min-height:521px),(max-width:559px),(max-width:1180px) and (max-aspect-ratio:1/1){
  #side{margin-top:0}
  main{padding:4px 16px 12px;overflow-x:clip}
- #own{grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:16px}#doorWrap{max-width:min(620px,78vh)}
+ #own{grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:16px}#doorWrap{max-width:min(620px,78vh);scroll-margin-top:72px}
+ #acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#acts button{padding:4px 2px;font-size:clamp(14px,4vw,17px)}
  #own h2,#end h2{font-size:min(8.6vw,46px)}#money{font-size:min(5.2vw,24px)}#gallery figcaption{font-size:min(3.3vw,16px);white-space:nowrap}#gallery canvas{width:min(70%,88px,9.4vh)}#crowd{width:min(100%,960px,84vh)}
  #desk,#desk.solo{grid-template-columns:minmax(0,1fr);gap:8px;min-height:0;max-width:none}
  #who{display:grid;height:auto;grid-template-columns:148px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:14px}
@@ -181,7 +183,8 @@ input{font-size:18px;min-height:44px;border:0;border-bottom:2px solid var(--ink)
  #sheet{grid-area:1/1/5/2;width:min(calc(var(--vh) - 84px),44vw);min-width:0;margin:9px;box-shadow:0 0 0 9px #1f5450,2px 6px 14px 8px #1c1b1a44}
  #tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(64px,50% - 3px),1fr));gap:6px;width:100%}#tools button{padding:2px;font-size:14px;min-height:44px}#dip{min-width:0}#done{grid-column:span 2}#seal b{font-size:32px}
  #side{margin-top:0;gap:0}#strip{display:none}#model{gap:4px}#model h3{display:none}#demo{width:min(118px,32vh)}#step{font-size:14px;line-height:1.4}#model .row{gap:4px}#model button{padding:2px 4px;font-size:14px}#model small{font-size:12px;line-height:1.35}
- #model small{background:#f7f4ecd9;border-radius:var(--rough);padding:2px 4px}#own{align-items:start}#own h2{font-size:30px}#doorWrap{max-width:380px}
+ #model small{background:#f7f4ecd9;border-radius:var(--rough);padding:2px 4px}#own{align-items:start;grid-template-columns:auto minmax(0,1fr);gap:24px}#own h2{font-size:30px}#doorWrap{width:calc((var(--vh) - 84px)*.849);max-width:none;position:sticky;top:13px}
+ #acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#acts button{padding:4px 2px;font-size:15px}
  #end:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:center;min-height:calc(var(--vh) - 60px)}#end h2{font-size:26px;margin:0;align-self:end}#money{font-size:17px}#end .row{gap:8px}#gallery{grid-area:1/2/3/3;margin:0 auto}#gallery canvas{width:min(70%,9.6vh);margin-bottom:2px}#gallery figcaption{font-size:13px;white-space:nowrap}#crowd{grid-area:3/2/5/3;width:min(100%,96vh);margin:0 auto}
 }
 @media(max-height:350px) and (min-width:560px) and (max-width:720px){#desk.writing #task{position:absolute;clip-path:inset(50%)}}
@@ -246,8 +249,8 @@ input{font-size:18px;min-height:44px;border:0;border-bottom:2px solid var(--ink)
       <label for="c3">斗方<input id="c3" maxlength="1" autocomplete="off"></label>
       <button>換成這副春聯</button>
     </form>
-    <div class="row" style="justify-content:flex-start"><button class="go" id="save">存成圖片</button><button id="flip">斗方倒著貼</button><button id="clear">全部重寫</button></div>
     <p id="msg" aria-live="polite"></p>
+    <div class="row" id="acts"><button class="go" id="save">存成圖片</button><button id="flip">斗方倒著貼</button><button id="clear">全部重寫</button></div>
   </div>
 </section>
 
@@ -819,19 +822,20 @@ async function loadDoor(){
 const need=s=>Promise.race([Promise.all([document.fonts.load('80px "Yuji Boku"',s),document.fonts.load('700 80px "LXGW WenKai TC"',s)]).catch(()=>{}),new Promise(r=>setTimeout(r,4000))]);
 function paintDoor(){
   cells=drawDoor($('door'),D.t,D.img);$('flip').textContent=flip.on?'斗方正著貼':'斗方倒著貼';
-  $('cells').replaceChildren(...cells.map(q=>{const b=document.createElement('button');b.setAttribute('aria-label',`${D.img[q.k]?'重寫':'寫'}「${q.ch}」`);b.style.cssText=`left:${q.x/9}%;top:${q.y/10.6}%;width:${q.s/9}%;height:${q.s/10.6}%`;b.onclick=()=>flow(()=>openCell(q));return b}));
+  $('cells').replaceChildren(...cells.map(q=>{const b=document.createElement('button');b.setAttribute('aria-label',`${D.img[q.k]?'重寫':'寫'}「${q.ch}」`);b.style.cssText=`left:${q.x/9}%;top:${q.y/10.6}%;width:${q.s/9}%;height:${q.s/10.6}%`;if(/^[ud]/.test(q.k))b.className='side';b.onclick=()=>flow(()=>openCell(q));return b}));
 }
 function openOwn(){mode='own';$('bar').textContent='自家大門';D.t.forEach((s,i)=>$('c'+i).value=s);$('msg').textContent='';for(const b of $('sets').children)b.setAttribute('aria-pressed',b.dataset.k===D.t.join());paintDoor();show('own');need(D.t.join('')).then(paintDoor)}
 async function openCell(q){
   cell=q;await need(q.ch);street?.clear();show('desk');$('toHome').hidden=false;$('who').hidden=$('strip').hidden=true;$('desk').classList.add('solo');$('again').hidden=false;delete $('next').dataset.go;
   part('write');$('task').textContent=`寫「${q.ch}」`;setChar(q.ch);hint();$('ink').focus({preventScroll:true});
 }
+const reveal=i=>$(i).scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'}); // 已經看得到就不會動
 function change(t){D.t=t;D.img={};saveDoor();openOwn()}
 $('sets').replaceChildren(...SETS.map(s=>{const b=document.createElement('button');b.textContent=`${s[1]}，${s[2]}（${s[0]}）`;b.dataset.k=s.join();b.onclick=()=>change(s);return b}));
 $('custom').onsubmit=e=>{
   e.preventDefault();const t=[0,1,2,3].map(i=>$('c'+i).value.replace(/[\s\p{P}]/gu,''));
-  if(!t[1]||[...t[1]].length!==[...t[2]].length){$('msg').textContent='上聯和下聯字數要一樣，才能成對。';return}change(t)};
-$('flip').onclick=()=>{flip.on=!flip.on;saveDoor();paintDoor();$('msg').textContent=flip.on?'倒著貼，福氣、春天就「到」了。':''};
+  if(!t[1]||[...t[1]].length!==[...t[2]].length){$('msg').textContent='上聯和下聯字數要一樣，才能成對。';reveal('msg');return}change(t)};
+$('flip').onclick=()=>{flip.on=!flip.on;saveDoor();paintDoor();$('msg').textContent=flip.on?'倒著貼，福氣、春天就「到」了。':'';reveal('doorWrap')};
 $('clear').onclick=()=>change(D.t);
 $('save').onclick=()=>savePng($('door'),'羊年春聯.png',$('msg'));
 
