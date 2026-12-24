@@ -132,6 +132,10 @@ input{font-size:18px;min-height:44px;border:0;border-bottom:2px solid var(--ink)
 #crowd{width:min(100%,960px,92vh);aspect-ratio:2.75;margin:0 auto 10px}#crowd canvas{display:block;width:100%;height:100%}
 #note{min-height:1.6em}
 #money{font-size:24px;color:var(--red);font-weight:700}
+#pic{position:fixed;inset:0;margin:auto;z-index:20;width:min(92vw,440px);max-height:calc(var(--vh) - 16px);overflow:auto;padding:14px;border:3px solid var(--jade);background:var(--paper);color:var(--ink);text-align:center}
+#pic[open]{display:grid;gap:10px;animation:give .35s ease-out}#pic::backdrop{background:#1c1b1ab3}
+#pic img{display:block;margin:auto;max-width:100%;max-height:calc(var(--vh) - 250px);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#pic h2{color:var(--indigo);font-size:28px;line-height:1.3}#pic .row{margin-top:10px}#pic .row button{padding:7px 14px}#picM:not(:empty){margin-top:8px;font-size:15px}
 #fx,#spill{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 #spill{z-index:9;display:none;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);filter:blur(5px)}
 @media(min-width:861px) and (max-width:1180px){#tools{gap:6px}#tools button{padding:7px 8px;font-size:15px}#dip{min-width:80px}}
@@ -185,8 +189,10 @@ input{font-size:18px;min-height:44px;border:0;border-bottom:2px solid var(--ink)
  #side{margin-top:0;gap:0}#strip{display:none}#model{gap:4px}#model h3{display:none}#demo{width:min(118px,32vh)}#step{font-size:14px;line-height:1.4}#model .row{gap:4px}#model button{padding:2px 4px;font-size:14px}#model small{font-size:12px;line-height:1.35}
  #model small{background:#f7f4ecd9;border-radius:var(--rough);padding:2px 4px}#own{align-items:start;grid-template-columns:auto minmax(0,1fr);gap:24px}#own h2{font-size:30px}#doorWrap{width:calc((var(--vh) - 84px)*.849);max-width:none;position:sticky;top:13px}
  #acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#acts button{padding:4px 2px;font-size:15px}
- #end:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:center;min-height:calc(var(--vh) - 60px)}#end h2{font-size:26px;margin:0;align-self:end}#money{font-size:17px}#end .row{gap:8px}#gallery{grid-area:1/2/3/3;margin:0 auto}#gallery canvas{width:min(70%,9.6vh);margin-bottom:2px}#gallery figcaption{font-size:13px;white-space:nowrap}#crowd{grid-area:3/2/5/3;width:min(100%,96vh);margin:0 auto}
+ #end:not([hidden]){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 20px;align-items:center;min-height:calc(var(--vh) - 60px)}#end h2{font-size:min(26px,3.6vw);margin:0;align-self:end}#money{font-size:min(17px,2.6vw)}#end .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#end .row button{padding:4px 2px;font-size:min(16px,2.5vw)}#mine2{grid-column:span 2}#gallery{grid-area:1/2/3/3;margin:0 auto}#gallery canvas{width:min(70%,9.6vh);margin-bottom:2px}#gallery figcaption{font-size:13px;white-space:nowrap}#crowd{grid-area:3/2/5/3;width:min(100%,96vh);margin:0 auto}
+ #pic[open]{width:min(94vw,640px);grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px}#pic img{max-height:calc(var(--vh) - 56px);max-width:44vw}
 }
+@media(max-height:520px) and (min-width:560px) and (max-width:640px){#desk.writing,#desk.solo{grid-template-columns:minmax(0,1fr) 112px;gap:10px}#desk.writing #mid{column-gap:12px}#demo{width:96px}#sPrev,#sNext{display:none}#mid h2{font-size:18px}#desk.writing #hint{font-size:13px;line-height:1.35}#gallery figcaption{font-size:11px}}
 @media(max-height:350px) and (min-width:560px) and (max-width:720px){#desk.writing #task{position:absolute;clip-path:inset(50%)}}
 @media(max-aspect-ratio:5/4) and (min-height:521px){#home{align-content:start;justify-items:center;text-align:center}#title{font-size:min(17vw,11vh);margin:0 auto 10px}#title>span{display:inline}#yin{left:auto;right:-1.15em;top:.35em;font-size:min(4.2vw,3vh)}#home p{font-size:clamp(14px,4vw,19px);line-height:1.55;max-width:27em;margin:0 auto}#best:not(:empty){width:max-content;margin:auto;padding:0 14px;background:#f7f4ecd9;border-radius:var(--rough)}.menu{justify-content:center;margin:16px 0 8px;gap:10px}.menu button{font-size:18px;min-height:52px;padding:6px 18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -260,6 +266,12 @@ input{font-size:18px;min-height:44px;border:0;border-bottom:2px solid var(--ink)
   <p id="note" aria-live="polite"></p>
 </section>
 </main>
+<dialog id="pic" aria-labelledby="picT"><img id="picI" alt=""><div>
+  <h2 id="picT">圖片做好了</h2>
+  <p>長按圖片就能存到相簿。沒反應的話，直接截圖也可以。</p>
+  <div class="row"><button class="go" id="picD">下載圖片</button><button id="picS"></button><button id="picX">關閉</button></div>
+  <p id="picM" aria-live="polite"></p>
+</div></dialog>
 <canvas id="fx" aria-hidden="true"></canvas><canvas id="spill" aria-hidden="true"></canvas>
 <script>
 {
@@ -750,19 +762,33 @@ function finish(){
   $('gallery').replaceChildren(...works.map(w=>{const f=document.createElement('figure'),c=mk(1),t=document.createElement('figcaption');drawStrip(c,w.a,w.imgs);t.textContent=w.n;f.append(c,t);return f}));
   $('note').textContent='';show('end');$('crowd').hidden=!guests;if(guests){$('crowd').append(guests.canvas);guests.group(GUESTS.map(g=>g.a));guests.show(true)}crackers();
 }
-async function savePng(cv,name,out){
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+const INAPP=/; wv\)|FBA[NV]|Instagram|Barcelona|\bLine\//.test(navigator.userAgent); // App 內建瀏覽器：按下載不會有反應
+let picUrl='',picFile;
+const fetchPic=()=>{const a=document.createElement('a');a.href=picUrl;a.download=picFile.name;a.click()};
+async function savePng(make,name,out){
+  let url,blob;
   // 不用 toBlob：它要等瀏覽器空檔，3D 持續重繪時會拖一秒以上
-  const blob=new Blob([Uint8Array.from(atob(cv.toDataURL('image/png').split(',')[1]),k=>k.charCodeAt(0))],{type:'image/png'});
+  try{url=make().toDataURL('image/png');blob=new Blob([Uint8Array.from(atob(url.split(',')[1]),k=>k.charCodeAt(0))],{type:'image/png'});if(!blob.size)throw 0}catch{out.textContent='圖片沒有做成，再按一次試試。';return} // 手機記憶體不足時會拿到空白圖
   if(window.claude?.use){const d=await window.claude.use('downloads');if(!d){out.textContent='這裡不能直接下載，請改用螢幕截圖。';return}try{await d.save({filename:name,data:blob});out.textContent='圖片已存好。'}catch{out.textContent='圖片沒有存成，再按一次試試。'}return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);out.textContent='圖片已開始下載。';
+  URL.revokeObjectURL(picUrl);picUrl=URL.createObjectURL(blob);picFile=new File([blob],name,{type:'image/png'}); // 網址留到下次存圖才作廢：手機會先問要不要下載，太早作廢就存不成
+  if(!matchMedia('(pointer:coarse)').matches){fetchPic();out.textContent='已交給瀏覽器下載，沒看到檔案的話再按一次。';return}
+  // 手機：網頁無法得知有沒有存成功，所以把圖片直接放到眼前，讓人長按、分享或下載
+  const d=$('pic'),share=!!navigator.canShare?.({files:[picFile]});
+  $('picI').src=url;$('picI').alt=name.replace('.png','');$('picM').textContent='';
+  $('picD').hidden=IOS||INAPP;$('picS').hidden=!share;$('picS').textContent=IOS?'存到相簿或分享':'分享';$('picS').classList.toggle('go',$('picD').hidden);
+  d.showModal?d.showModal():d.setAttribute('open','');
 }
+$('picD').onclick=()=>{fetchPic();$('picM').textContent='已交給瀏覽器下載。沒看到檔案的話，請長按圖片。'};
+$('picS').onclick=async()=>{try{await navigator.share({files:[picFile]})}catch(e){if(e.name!=='AbortError')$('picM').textContent='這裡不能直接分享，請長按圖片。'}};
+$('picX').onclick=()=>{const d=$('pic');d.close?d.close():d.removeAttribute('open')};
 function album(){ // 合照：五副字、五位客人
   const w=1200,h=1280,cv=mk(w,h),c=cv.getContext('2d');xuan(c,w,h);mountains(c,w,h,330,.6,14);sun(c,1050,130,64);birds(c,120,150,1.6);
   c.textAlign='center';c.fillStyle='#1c1b1a';c.font='92px "Yuji Boku","LXGW WenKai TC",serif';c.fillText('羊年春聯攤',w/2,140);c.fillStyle='#27496d';c.font='700 30px "Noto Serif TC",serif';c.fillText($('rank').textContent,w/2,200);
   works.forEach((q,i)=>{const x=w/2+(i-2)*220,t=mk(1);drawStrip(t,q.a,q.imgs);const W=136,H=W*t.height/t.width;c.save();c.shadowColor='#1c1b1a66';c.shadowBlur=18;c.shadowOffsetY=9;c.drawImage(t,x-W/2,770-H,W,H);c.restore();c.fillStyle='#1c1b1a';c.font='700 25px "Noto Serif TC",serif';c.fillText(q.n,x,808)});
   if(guests){guests.draw();const g=guests.canvas,W=1100,H=W*g.height/g.width;c.drawImage(g,(w-W)/2,1235-H,W,H)}return cv;
 }
-$('photo').onclick=()=>savePng(album(),'羊年春聯攤合照.png',$('note'));
+$('photo').onclick=()=>savePng(album,'羊年春聯攤合照.png',$('note'));
 const bits=[];let fxLast=0;
 function sprinkle(x,y,n,colors,pow=1){
   if(still)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(80+Math.random()*330)*pow;bits.push({x,y,a:Math.cos(a)*v,b:Math.sin(a)*v-140*pow,l:1+Math.random()*.9,k:colors[i%colors.length],r:Math.random()*6,q:3+Math.random()*7})}
@@ -839,7 +865,7 @@ $('custom').onsubmit=e=>{
   if(!t[1]||[...t[1]].length!==[...t[2]].length){$('msg').textContent='上聯和下聯字數要一樣，才能成對。';reveal('msg');return}change(t)};
 $('flip').onclick=()=>{flip.on=!flip.on;saveDoor();paintDoor();$('msg').textContent=flip.on?'倒著貼，福氣、春天就「到」了。':'';reveal('doorWrap')};
 $('clear').onclick=()=>change(D.t);
-$('save').onclick=()=>savePng($('door'),'羊年春聯.png',$('msg'));
+$('save').onclick=()=>savePng(()=>$('door'),'羊年春聯.png',$('msg'));
 
 function home(){mode='home';$('bar').textContent='';const b=store.get('chunlian-best',0);$('best').textContent=b?`最高紀錄：${b} 元`:'';show('home')}
 $('toHome').onclick=()=>flow(()=>mode==='own'&&$('own').hidden?openOwn():home());
