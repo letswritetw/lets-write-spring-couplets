@@ -556,7 +556,7 @@ function shape(P,B){
 }
 function lay1(c,L){ // 把一筆畫到 c 上
   const S=shape(L.P,L.B);seed=L.seed;
-  if(!S){const[x,y]=L.P[0],q=L.B*.42;c.fillStyle='#15100f';c.beginPath();c.ellipse(x,y,q,q*.78,.8,0,7);c.fill();return}
+  if(!S){const[x,y]=L.P[0],q=L.B*.42*Math.max(1,.4+1.1*Math.max(...L.P.map(a=>a[3])));c.fillStyle='#15100f';c.beginPath();c.ellipse(x,y,q,q*.78,.8,0,7);c.fill();return}
   const{O,D,w,off,n,tip,k0,k,horn}=S,dry=i=>clamp(clamp((.3-O[i][4])/.3)*.9+clamp((O[i][2]-1.6)/2)*.55),jit=Array.from({length:n+1},rnd);
   const body=grow=>{c.beginPath();const E=(x,y,q,z=.88)=>{c.moveTo(x+q*.711,y+q*.703);c.ellipse(x,y,q,q*z,.78,0,6.2832)};
     if(tip){const r=w[Math.min(n-1,6)],[tx,ty]=k0==='heng'?[-.34,-.3]:k0==='tiao'?[-.3,.12]:[-.4,-.34];for(let i=0;i<=10;i++){const t=i/10;E(O[0][0]+r*tx*(1-t)+r*.04*t,O[0][1]+r*ty*(1-t)+r*.05*t,r*mixn(.07,.52,t**.8)+grow)}} // 起筆的斜角
@@ -585,18 +585,31 @@ function glide(x,y,t,pr=0){
   for(let i=1;i<=n;i++){p.w+=(goal-p.w)*.09;W.level=Math.max(0,W.level-L/n/3600);dab(p.x+dx*i/n,p.y+dy*i/n,p.w,clamp(clamp((.3-W.level)/.3)*.9+clamp((p.v-1.6)/2)*.55))}
   p.x=x;p.y=y;p.t=t;p.P.push([x,y,p.v,pr,W.level]);
 }
+// 滑鼠和手指量不到筆壓，改用停頓：按住不動就當作頓筆，筆往下沉、墨慢慢暈開；再走就恢復原來的粗細
+const Q0=6/11,Q1=1.25; // 換算成筆壓：Q0 不粗不細，Q1 頓到底
+function soak(own,last){
+  if(p!==own)return;const now=performance.now();
+  if(now-own.st>140&&own.q<Q1){own.q=Math.min(Q1,own.q+(now-last)*.0013);own.P.at(-1)[3]=own.q;own.w+=Math.max(0,W.max*W.scale*(.4+1.1*own.q)-own.w)*.15;dab(own.x,own.y,own.w,clamp((.3-W.level)/.3)*.9);show1();sink(own.q)}
+  requestAnimationFrame(()=>soak(own,now));
+}
+const sink=q=>$('brush').style.setProperty('--k',clamp((q-Q0)/(Q1-Q0)).toFixed(2));
+function soft(x,y){ // 走了一段才算離開原地，手抖不算
+  if(Math.hypot(x-p.sx,y-p.sy)>5){p.sx=x;p.sy=y;p.st=performance.now()}
+  p.q+=(Q0-p.q)*(1-Math.exp(-Math.hypot(x-p.x,y-p.y)/20));sink(p.q);return p.q;
+}
 function leave(){
-  const L={P:p.P,B:W.max*W.scale,lv:p.lv,seed:101+W.lines.length*37};p=null;rub(0);W.lines.push(L);lay1(lay,L);drawBase();follow1();
+  const L={P:p.P,B:W.max*W.scale,lv:p.lv,seed:101+W.lines.length*37};p=null;rub(0);sink(0);W.lines.push(L);lay1(lay,L);drawBase();follow1();
   if(still){wet.clearRect(0,0,N,N);return show1(0)}const t0=performance.now();(function f(){const a=1-(performance.now()-t0)/190;show1(Math.max(0,a));if(a>0)settle=requestAnimationFrame(f);else wet.clearRect(0,0,N,N)})();
 }
 $('ink').onpointerdown=e=>{
-  if(W.lock||p||e.button>0)return;e.preventDefault();if(tip0){$('hint').textContent=tip0;tip0=''}$('ink').setPointerCapture(e.pointerId);follow(e,true);press(...at(e),e.timeStamp,e.pointerType==='pen'?e.pressure:0);p.id=e.pointerId;
+  if(W.lock||p||e.button>0)return;e.preventDefault();if(tip0){$('hint').textContent=tip0;tip0=''}$('ink').setPointerCapture(e.pointerId);follow(e,true);const pen=e.pointerType==='pen';press(...at(e),e.timeStamp,pen?e.pressure:Q0);p.id=e.pointerId;
+  if(!pen){Object.assign(p,{q:Q0,sx:p.x,sy:p.y,st:performance.now()});sink(Q0);soak(p,p.st)}
 };
-const follow=(e,down)=>{const r=$('ink').getBoundingClientRect(),b=$('brush');b.style.opacity=W.lock?0:1;b.style.transform=`translate(${e.clientX-r.left}px,${e.clientY-r.top-(down?0:7)}px) rotate(${down?20:26}deg)`};
+const follow=(e,down)=>{const r=$('ink').getBoundingClientRect(),b=$('brush');b.style.opacity=W.lock?0:1;b.style.transform=`translate(${e.clientX-r.left}px,${e.clientY-r.top-(down?0:7)}px) rotate(${down?20:26}deg) scale(calc(1 + .14*var(--k,0)),calc(1 - .035*var(--k,0)))`};
 // iOS 的長按、點兩下選字不歸 touch-action 管，要在紙上直接擋掉
 $('sheet').addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 $('ink').onpointerleave=()=>{if(!p)$('brush').style.opacity=0};
-$('ink').onpointermove=e=>{follow(e,!!p);if(!p||e.pointerId!==p.id)return;const a=e.getCoalescedEvents?.()??[];for(const q of a.length?a:[e])glide(...at(q),q.timeStamp,q.pointerType==='pen'?q.pressure:0);show1();level();rub(p.v)};
+$('ink').onpointermove=e=>{follow(e,!!p);if(!p||e.pointerId!==p.id)return;const a=e.getCoalescedEvents?.()??[];for(const q of a.length?a:[e]){const[x,y]=at(q);glide(x,y,q.timeStamp,q.pointerType==='pen'?q.pressure:soft(x,y))}show1();level();rub(p.v)};
 const lift=e=>{if(!p||e.pointerId!==p.id)return;leave();follow(e,false);if(e.pointerType!=='mouse')$('brush').style.opacity=0};
 $('ink').onpointerup=lift;$('ink').onpointercancel=lift;
 // 用鍵盤時，按 Enter 或空白鍵代寫下一筆
@@ -740,7 +753,7 @@ async function take(t){
   const g=GUESTS[gi];word=t;if(first){coins+=50;street?.coin()}money();face(g.a,1);$('say').textContent=(t===g.ok?g:OFF[g.a]).yes+(first?'（正合心意，先給 50 元訂金）':'');chime(3);
   ask('');$('strip').style.visibility='';for(const q of $('picks').children)q.disabled=true;await need(t);if(mode!=='shop'||GUESTS[gi]!==g||$('desk').hidden)return;part('write');writeShop();
 }
-const hint=()=>{const s=mode==='shop';tip0='';$('hint').textContent=W.guide?(W.order&&W.sd!==false?'跟著亮起的筆畫寫。':'照著底下的字描。')+(s?'關掉描紅再寫，賞金加倍。':'慢走筆畫粗，快走出飛白。'):s?'盲寫中，這個字的賞金加倍。':'盲寫中，看著範本寫。'};
+const hint=()=>{const s=mode==='shop';tip0='';$('hint').textContent=W.guide?(W.order&&W.sd!==false?'跟著亮起的筆畫寫。':'照著底下的字描。')+(s?'關掉描紅再寫，賞金加倍。':'停一下變粗，快走出飛白。'):s?'盲寫中，這個字的賞金加倍。':'盲寫中，看著範本寫。'};
 const CN='一二三四五六七';
 function writeShop(){const a=[...word];$('task').textContent=a.length>1?`寫「${a[ci]}」，第${CN[ci]}字，共${CN[a.length-1]}字`:`寫「${a[ci]}」`;setChar(a[ci]);if(a[ci+1])strokesOf(a[ci+1]);hint();$('ink').focus({preventScroll:true});drawStrip($('strip'),a,imgs,ci)}
 const snap=()=>{const c=mk(320),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(dryCv,0,0,320,320);return c};
