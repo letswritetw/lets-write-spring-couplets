@@ -18,7 +18,8 @@
 @supports(height:100svh){:root{--vh:100svh}} /* 手機網址列展開時的高度 */
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:500 17px/1.65 var(--serif);overflow-x:clip}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:500 17px/1.65 var(--serif);overflow-x:clip;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+input{-webkit-user-select:text;user-select:text}
 #bg,#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
 #gl{z-index:-1;opacity:0;transition:opacity .7s;pointer-events:none}
 .leaving header,.leaving main{opacity:0;pointer-events:none;transition:opacity .35s}
@@ -80,7 +81,7 @@ main{max-width:max(1400px,72vw);margin:auto;padding:4px 24px 20px}
 .pick:disabled{color:var(--ink)}
 #sheet{position:relative;width:min(100%,61vh,100vh - 290px,880px);min-width:min(100%,300px);aspect-ratio:1;box-shadow:0 0 0 13px #1f5450,3px 14px 26px 14px #1c1b1a59;margin:14px 0 16px}
 #sheet canvas{position:absolute;inset:0;width:100%;height:100%}
-#ink{touch-action:none;cursor:none}
+#sheet{-webkit-touch-callout:none}#ink{touch-action:none;cursor:none}
 #brush{position:absolute;left:0;top:0;width:44px;height:310px;margin:-306px 0 0 -22px;transform-origin:22px 306px;pointer-events:none;z-index:3;filter:drop-shadow(16px 14px 7px #0006);opacity:0;transition:opacity .15s}
 #seal{position:absolute;right:5%;bottom:5%;z-index:4;background:#faf3e6;color:var(--red);border:3px solid var(--red);box-shadow:0 0 0 5px #faf3e6;padding:6px 16px;text-align:center;font-weight:700;pointer-events:none;transform:rotate(-6deg);transform-origin:100% 100%;animation:stamp .3s ease-out}
 #seal b{display:block;font:400 44px/1.15 var(--brush)}
@@ -566,6 +567,8 @@ $('ink').onpointerdown=e=>{
   if(W.lock||p||e.button>0)return;e.preventDefault();if(tip0){$('hint').textContent=tip0;tip0=''}$('ink').setPointerCapture(e.pointerId);follow(e,true);press(...at(e),e.timeStamp,e.pointerType==='pen'?e.pressure:0);p.id=e.pointerId;
 };
 const follow=(e,down)=>{const r=$('ink').getBoundingClientRect(),b=$('brush');b.style.opacity=W.lock?0:1;b.style.transform=`translate(${e.clientX-r.left}px,${e.clientY-r.top-(down?0:7)}px) rotate(${down?20:26}deg)`};
+// iOS 的長按、點兩下選字不歸 touch-action 管，要在紙上直接擋掉
+$('sheet').addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 $('ink').onpointerleave=()=>{if(!p)$('brush').style.opacity=0};
 $('ink').onpointermove=e=>{follow(e,!!p);if(!p||e.pointerId!==p.id)return;const a=e.getCoalescedEvents?.()??[];for(const q of a.length?a:[e])glide(...at(q),q.timeStamp,q.pointerType==='pen'?q.pressure:0);show1();level();rub(p.v)};
 const lift=e=>{if(!p||e.pointerId!==p.id)return;leave();follow(e,false);if(e.pointerType!=='mouse')$('brush').style.opacity=0};
