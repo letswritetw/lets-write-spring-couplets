@@ -964,7 +964,7 @@ async function doorLink(){ // 回傳 [網址, 有沒有帶筆跡]
       if(!a.ok)throw a.status;if(v===D.v){D.id=id;keepDoor()}}
     return[`${SITE}?d=${id}`,true];
   }catch(e){console.warn('筆跡沒有存成，連結改帶文字',e)}
-  const s=D.t.join('\n');return[`${SITE}?t=${b64(new Uint8Array(Uint16Array.from({length:s.length},(_,i)=>s.charCodeAt(i)).buffer)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')}`,false];
+  const s=D.t.join('\n');return[`${SITE}?t=${b64(new Uint8Array(Uint16Array.from({length:s.length},(_,i)=>s.charCodeAt(i)).buffer)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')}${flip.on?'&f=1':''}`,false];
 }
 $('share').onclick=async()=>{
   const n=Object.keys(D.img),old=n.filter(k=>!D.ink[k]).length;if(!n.length){$('msg').textContent='門上還沒有字，先寫一格再分享。';reveal('msg');return}
@@ -986,7 +986,7 @@ async function visit(){
   let got=false;try{
     let t,u;
     if(id!==null){if(!/^[a-z2-9]{8}$/.test(id))throw 404;const r=await fetch(`${DB}/${id}`,wait8());if(!r.ok)throw r.status;const f=(await r.json()).fields;got=true;t=f.t.arrayValue.values.map(q=>q.stringValue);V.flip=f.f.booleanValue===true;u=un64(f.s.bytesValue)}
-    else t=String.fromCharCode(...new Uint16Array(un64(a.get('t')).buffer)).split('\n');
+    else{t=String.fromCharCode(...new Uint16Array(un64(a.get('t')).buffer)).split('\n');V.flip=a.has('f')}
     if(!fits(t))throw 404;const cells=layout(t);if(u)unpack(u,cells).forEach((L,i)=>{if(L.length)V.ink[cells[i].k]=L});
     await need(t.join(''));if(mode!=='visit')return;V.t=t;
   }catch(e){if(mode!=='visit')return;$('vh').textContent='打不開這副春聯';$('vt').textContent=e===404||got||id===null?'連結可能不完整，請對方再傳一次。':e===429?'今天看的人太多了，晚一點再來。':'網路好像不太穩，重新整理再試一次。';return}
