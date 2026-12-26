@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 分享出去的大門：知道代碼才讀得到；只能新增，不能列出、修改、刪除
+    match /doors/{id} {
+      function text(v, min, max) {
+        return v is string && v.size() >= min && v.size() <= max;
+      }
+      function door(d) {
+        return d.keys().hasOnly(['t', 'f', 's']) && d.keys().hasAll(['t', 'f', 's'])
+          && d.t is list && d.t.size() == 4
+          && text(d.t[0], 0, 4) && text(d.t[1], 1, 7) && text(d.t[2], 1, 7) && text(d.t[3], 0, 1)
+          && d.f is bool
+          && d.s is bytes && d.s.size() > 1 && d.s.size() <= 48000;
+      }
+      allow get: if true;
+      allow create: if id.matches('^[a-z2-9]{8}$') && door(request.resource.data);
+    }
+  }
+}
